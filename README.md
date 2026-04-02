@@ -1,7 +1,7 @@
-# WeConnect — JavaFX Chat Application
+# Gehu Connect — JavaFX Chat Application
 
 A desktop chat application built in Java (JavaFX) using Firebase as the backend.
-Recreated from the original Android WeConnect project for DAA coursework demonstration.
+Recreated from the original Android Gehu Connect project for DAA coursework demonstration.
 
 ---
 
@@ -28,7 +28,7 @@ Recreated from the original Android WeConnect project for DAA coursework demonst
 ## Project Structure
 
 ```
-WeConnect-javafx/
+gehu-connect-javafx/
 ├── pom.xml                          ← Maven config, all dependencies
 ├── src/main/java/com/WeConnect/
 │   ├── Main.java                    ← Entry point, launch JavaFX
@@ -57,14 +57,14 @@ WeConnect-javafx/
 ### Step 1 — Firebase Project Setup (5 minutes)
 
 1. Go to [https://console.firebase.google.com](https://console.firebase.google.com)
-2. Click **"Add Project"** → name it `WeConnect`
+2. Click **"Add Project"** → name it `Gehu Connect`
 3. In the left sidebar: **Build → Authentication**
    - Click **"Get started"**
    - Enable **Email/Password** provider
 4. In the left sidebar: **Build → Realtime Database**
    - Click **"Create database"**
    - Choose any region → Start in **test mode**
-   - Copy the database URL (looks like `https://WeConnect-xxxxx-default-rtdb.firebaseio.com`)
+   - Copy the database URL (looks like `https://gehu-connect-xxxxx-default-rtdb.firebaseio.com`)
 5. In the left sidebar: **Project Settings (gear icon) → Service Accounts**
    - Click **"Generate new private key"**
    - Save the downloaded JSON as `serviceAccountKey.json`
@@ -87,7 +87,7 @@ WeConnect-javafx/
 Make sure you have **Java 17+** and **Maven** installed.
 
 ```bash
-cd WeConnect-javafx
+cd gehu-connect-javafx
 mvn javafx:run
 ```
 

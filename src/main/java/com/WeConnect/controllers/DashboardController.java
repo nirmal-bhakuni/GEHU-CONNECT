@@ -283,7 +283,7 @@ public class DashboardController {
             javafx.scene.Parent root = loader.load();
             javafx.scene.Scene scene = new javafx.scene.Scene(root, 420, 580);
             scene.getStylesheets().add(getClass().getResource("/com/WeConnect/css/style.css").toExternalForm());
-            com.WeConnect.Main.primaryStage.setTitle("WeConnect — Login");
+                com.WeConnect.Main.primaryStage.setTitle("Gehu Connect — Login");
             com.WeConnect.Main.primaryStage.setResizable(false);
             com.WeConnect.Main.primaryStage.setScene(scene);
         } catch (Exception e) {

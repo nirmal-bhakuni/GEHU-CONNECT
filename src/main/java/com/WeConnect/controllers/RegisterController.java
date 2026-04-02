@@ -69,7 +69,7 @@ public class RegisterController {
         Parent root = FXMLLoader.load(getClass().getResource("/com/WeConnect/fxml/login.fxml"));
         Scene scene = new Scene(root, 420, 580);
         scene.getStylesheets().add(getClass().getResource("/com/WeConnect/css/style.css").toExternalForm());
-        Main.primaryStage.setTitle("WeConnect — Login");
+        Main.primaryStage.setTitle("Gehu Connect — Login");
         Main.primaryStage.setScene(scene);
     }
 

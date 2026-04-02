@@ -65,7 +65,7 @@ public class LoginController {
             Parent root = FXMLLoader.load(getClass().getResource("/com/WeConnect/fxml/register.fxml"));
             Scene scene = new Scene(root, 420, 580);
             scene.getStylesheets().add(getClass().getResource("/com/WeConnect/css/style.css").toExternalForm());
-            Main.primaryStage.setTitle("WeConnect — Register");
+            Main.primaryStage.setTitle("Gehu Connect — Register");
             Main.primaryStage.setScene(scene);
         } catch (Exception e) {
             e.printStackTrace();
@@ -76,7 +76,7 @@ public class LoginController {
         Parent root = FXMLLoader.load(getClass().getResource("/com/WeConnect/fxml/dashboard.fxml"));
         Scene scene = new Scene(root, 900, 620);
         scene.getStylesheets().add(getClass().getResource("/com/WeConnect/css/style.css").toExternalForm());
-        Main.primaryStage.setTitle("WeConnect — " + FirebaseService.currentUserName);
+        Main.primaryStage.setTitle("Gehu Connect — " + FirebaseService.currentUserName);
         Main.primaryStage.setResizable(true);
         Main.primaryStage.setScene(scene);
     }

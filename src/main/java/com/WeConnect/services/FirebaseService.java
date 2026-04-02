@@ -1,6 +1,7 @@
 package com.WeConnect.services;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -52,22 +53,32 @@ public class FirebaseService {
     public static void initialize() {
         try {
             if (FirebaseApp.getApps().isEmpty()) {
-                java.io.InputStream serviceAccount =
-                    FirebaseService.class.getResourceAsStream("/com/WeConnect/serviceAccountKey.json");
+                InputStream serviceAccount = FirebaseService.class.getResourceAsStream("/com/WeConnect/serviceAccountKey.json");
+                if (serviceAccount == null) {
+                    serviceAccount = FirebaseService.class.getResourceAsStream("/com/ume/serviceAccountKey.json");
+                }
+                if (serviceAccount == null) {
+                    throw new IllegalStateException(
+                            "Missing Firebase service account key. Place serviceAccountKey.json in "
+                                    + "src/main/resources/com/WeConnect/ or src/main/resources/com/ume/");
+                }
 
-            FirebaseOptions options = FirebaseOptions.builder()
-                    .setCredentials(GoogleCredentials.fromStream(serviceAccount))
-                    .setDatabaseUrl("https://weconnect-45e0d-default-rtdb.firebaseio.com")
-                    .build();
+                try (InputStream credentialsStream = serviceAccount) {
+                    FirebaseOptions options = FirebaseOptions.builder()
+                            .setCredentials(GoogleCredentials.fromStream(credentialsStream))
+                            .setDatabaseUrl("https://weconnect-45e0d-default-rtdb.firebaseio.com")
+                            .build();
 
-                FirebaseApp.initializeApp(options);
-                database = FirebaseDatabase.getInstance();
-                auth = FirebaseAuth.getInstance();
-                System.out.println("Firebase initialized successfully.");
+                    FirebaseApp.initializeApp(options);
+                    database = FirebaseDatabase.getInstance();
+                    auth = FirebaseAuth.getInstance();
+                    System.out.println("Firebase initialized successfully.");
+                }
             }
-        } catch (IOException e) {
+        } catch (IOException | IllegalStateException e) {
             System.err.println("Firebase init failed: " + e.getMessage());
             e.printStackTrace();
+            throw new RuntimeException("Firebase initialization failed", e);
         }
     }
 
