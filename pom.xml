@@ -19,7 +19,6 @@
 
     <dependencies>
 
-        <!-- JavaFX -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -31,7 +30,7 @@
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- Firebase Admin SDK -->
+       
         <dependency>
             <groupId>com.google.firebase</groupId>
             <artifactId>firebase-admin</artifactId>
@@ -42,8 +41,6 @@
 
     <build>
         <plugins>
-
-            <!-- JavaFX Maven Plugin — run with: mvn javafx:run -->
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
@@ -53,7 +50,6 @@
                 </configuration>
             </plugin>
 
-            <!-- Compiler -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
